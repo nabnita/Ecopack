@@ -51,7 +51,7 @@ def _build_gemini_client():
     genai.configure(api_key=api_key)
 
     return genai.GenerativeModel(
-        model_name="models/gemini-1.5-flash",
+        model_name="models/gemini-2.0-flash",  # ✅ Fixed: updated from gemini-1.5-flash
         system_instruction=SYSTEM_PROMPT,
     )
 
@@ -64,6 +64,12 @@ def _get_client():
     if _client is None:
         _client = _build_gemini_client()
     return _client
+
+
+def _reset_client():
+    """Reset the cached client so it gets rebuilt on the next call."""
+    global _client
+    _client = None
 
 
 async def chat(
@@ -109,9 +115,15 @@ async def chat(
 
     except Exception as e:
         logger.error(f"Gemini API error: {e}")
+
+        # ✅ Reset client on config-level errors so it rebuilds cleanly on retry
+        error_str = str(e)
+        if any(code in error_str for code in ["404", "403", "API_KEY", "not found"]):
+            _reset_client()
+
         fallback = (
             "I'm having trouble connecting to the AI service right now. "
-            f"Error: {str(e)[:150]}"
+            f"Error: {error_str[:150]}"
         )
         return {"reply": fallback, "session_id": sid}
 
