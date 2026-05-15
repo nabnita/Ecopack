@@ -51,7 +51,7 @@ def _build_gemini_client():
     genai.configure(api_key=api_key)
 
     return genai.GenerativeModel(
-        model_name="models/gemini-2.0-flash",  # ✅ Fixed: updated from gemini-1.5-flash
+        model_name="models/gemini-2.0-flash-lite",  
         system_instruction=SYSTEM_PROMPT,
     )
 
