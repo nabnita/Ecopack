@@ -9,4 +9,4 @@ pinned: false
 
 # EcoPack
 
-AI-powered sustainable packaging recommendation system using FastAPI, machine learning, and Google Gemini AI.
+AI-powered sustainable packaging recommendation system using FastAPI, machine learning, and Google Groq AI.

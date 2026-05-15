@@ -28,7 +28,7 @@ app = FastAPI(
     description=(
         "An AI-powered platform for sustainable packaging recommendations. "
         "Predicts materials, optimizes scores, finds alternatives, calculates dimensions, "
-        "and provides AI-powered packaging guidance via Google Gemini."
+        "and provides AI-powered packaging guidance via Groq."
     ),
     version="1.0.0",
     docs_url="/docs",
@@ -77,8 +77,8 @@ async def health_check():
         "app": settings.app_name,
         "env": settings.app_env,
         "version": "1.0.0",
-        "gemini_configured": bool(
-            settings.gemini_api_key and settings.gemini_api_key != "your-gemini-api-key-here"
+        "groq_configured": bool(
+            settings.groq_api_key and settings.groq_api_key != "your-groq-api-key-here"
         ),
     }
 
@@ -89,10 +89,10 @@ async def health_check():
 async def startup_event():
     logger.info(f"[EcoPack] Starting on {settings.app_host}:{settings.app_port}")
     logger.info(f"   Environment : {settings.app_env}")
-    logger.info(f"   Gemini Model: {settings.gemini_model}")
-    gemini_ok = settings.gemini_api_key and settings.gemini_api_key != "your-gemini-api-key-here"
-    status = "Configured" if gemini_ok else "Not configured (chatbot uses fallback)"
-    logger.info(f"   Gemini API  : {status}")
+    logger.info(f"   Groq Model  : {settings.groq_model}")
+    groq_ok = settings.groq_api_key and settings.groq_api_key != "your-groq-api-key-here"
+    status = "Configured" if groq_ok else "Not configured (chatbot uses fallback)"
+    logger.info(f"   Groq API    : {status}")
     logger.info(f"   Model path  : {settings.model_full_path}")
 
 

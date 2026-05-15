@@ -19,10 +19,10 @@ class Settings(BaseSettings):
     app_port: int = Field(default=8000, alias="APP_PORT")
     debug: bool = Field(default=True, alias="DEBUG")
 
-    # Google Gemini AI
-    gemini_api_key: str = Field(default="", alias="GEMINI_API_KEY")
-    gemini_model: str = Field(default="gemini-1.5-flash", alias="GEMINI_MODEL")
-    gemini_max_tokens: int = Field(default=1024, alias="GEMINI_MAX_TOKENS")
+    # Groq AI
+    groq_api_key: str = Field(default="", alias="GROQ_API_KEY")
+    groq_model: str = Field(default="llama-3.1-8b-instant", alias="GROQ_MODEL")
+    groq_max_tokens: int = Field(default=1024, alias="GROQ_MAX_TOKENS")
 
     # Paths
     model_path: str = Field(default="models/model.joblib", alias="MODEL_PATH")

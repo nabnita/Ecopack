@@ -1,9 +1,9 @@
 """
-EcoPack — AI Chatbot Service (Google Gemini)
-Manages Gemini API calls with in-memory conversation history per session.
+EcoPack — AI Chatbot Service (Groq)
+Manages Groq API calls with in-memory conversation history per session.
 """
 import uuid
-import google.generativeai as genai
+from groq import Groq
 from typing import Dict, Any, Optional, List
 from app.core.config import get_settings
 from app.core.logging import logger
@@ -29,6 +29,8 @@ Guidelines:
 _sessions: Dict[str, List[Dict[str, str]]] = {}
 MAX_HISTORY = 20
 
+GROQ_MODEL = "llama-3.1-8b-instant"  # Free tier, fast & capable
+
 
 def _get_or_create_session(session_id: Optional[str]) -> str:
     sid = session_id or str(uuid.uuid4())
@@ -43,17 +45,11 @@ def _trim_history(session_id: str):
         _sessions[session_id] = history[-(MAX_HISTORY * 2):]
 
 
-def _build_gemini_client():
-    api_key = settings.gemini_api_key
-    if not api_key or api_key == "your-gemini-api-key-here":
+def _build_groq_client():
+    api_key = settings.groq_api_key
+    if not api_key or api_key == "your-groq-api-key-here":
         return None
-
-    genai.configure(api_key=api_key)
-
-    return genai.GenerativeModel(
-        model_name="models/gemini-2.0-flash-lite",  
-        system_instruction=SYSTEM_PROMPT,
-    )
+    return Groq(api_key=api_key)
 
 
 _client = None
@@ -62,7 +58,7 @@ _client = None
 def _get_client():
     global _client
     if _client is None:
-        _client = _build_gemini_client()
+        _client = _build_groq_client()
     return _client
 
 
@@ -86,39 +82,40 @@ async def chat(
         ctx_str = ", ".join(f"{k}: {v}" for k, v in context.items())
         augmented_message = f"[User context: {ctx_str}]\n\n{message}"
 
-    _sessions[sid].append({"role": "user", "parts": augmented_message})
+    _sessions[sid].append({"role": "user", "content": augmented_message})
 
     if client is None:
         fallback = _generate_fallback_response(message)
-        _sessions[sid].append({"role": "model", "parts": fallback})
+        _sessions[sid].append({"role": "assistant", "content": fallback})
         return {"reply": fallback, "session_id": sid}
 
     try:
-        history = [
-            {"role": msg["role"], "parts": [msg["parts"]]}
-            for msg in _sessions[sid][:-1]
+        # Build messages with system prompt + full history
+        messages = [{"role": "system", "content": SYSTEM_PROMPT}] + [
+            {"role": msg["role"], "content": msg["content"]}
+            for msg in _sessions[sid]
         ]
 
-        response = client.generate_content(
-            contents=history + [
-                {"role": "user", "parts": [augmented_message]}
-            ]
+        response = client.chat.completions.create(
+            model=GROQ_MODEL,
+            messages=messages,
+            max_tokens=1024,
         )
 
-        reply = response.text.strip()
+        reply = response.choices[0].message.content.strip()
 
-        _sessions[sid].append({"role": "model", "parts": reply})
+        _sessions[sid].append({"role": "assistant", "content": reply})
         _trim_history(sid)
 
-        logger.info(f"Gemini response for session {sid[:8]}… ({len(reply)} chars)")
+        logger.info(f"Groq response for session {sid[:8]}… ({len(reply)} chars)")
         return {"reply": reply, "session_id": sid}
 
     except Exception as e:
-        logger.error(f"Gemini API error: {e}")
+        logger.error(f"Groq API error: {e}")
 
-        # ✅ Reset client on config-level errors so it rebuilds cleanly on retry
+        # Reset client on auth/config errors so it rebuilds cleanly on retry
         error_str = str(e)
-        if any(code in error_str for code in ["404", "403", "API_KEY", "not found"]):
+        if any(code in error_str for code in ["401", "403", "404", "API_KEY"]):
             _reset_client()
 
         fallback = (
@@ -131,5 +128,5 @@ async def chat(
 def _generate_fallback_response(message: str) -> str:
     return (
         "I'm EcoBot, your sustainable packaging AI assistant! "
-        "Gemini is temporarily unavailable, but the rest of EcoPack is working."
+        "Groq is temporarily unavailable, but the rest of EcoPack is working."
     )

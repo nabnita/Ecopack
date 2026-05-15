@@ -1,6 +1,6 @@
 """
 EcoPack — API Route: POST /api/chat
-Module 5: AI Packaging Assistant (Google Gemini)
+Module 5: AI Packaging Assistant
 """
 from fastapi import APIRouter, HTTPException
 from app.schemas.packaging import ChatRequest, ChatResponse
