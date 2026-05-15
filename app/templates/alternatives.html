@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Alternatives — EcoPack{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+  <div class="page-header">
+    <h1>🔄 Smart Alternatives</h1>
+    <p>Discover the top 3 alternative packaging materials with pros, cons, and comparative reasoning.</p>
+  </div>
+
+  <div class="alternatives-layout">
+    <!-- Form -->
+    <div class="card">
+      <div class="card-title"><span class="icon">📋</span> Product Requirements</div>
+      <form id="alt-form" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="product_type">Product Type</label>
+          <select class="form-control" id="product_type" name="product_type">
+            <option value="Electronics">Electronics</option>
+            <option value="Food">Food</option>
+            <option value="Cosmetics" selected>Cosmetics</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Furniture">Furniture</option>
+            <option value="Pharmaceuticals">Pharmaceuticals</option>
+            <option value="Toys">Toys</option>
+            <option value="Books">Books</option>
+            <option value="Jewelry">Jewelry</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fragility">Fragility</label>
+          <select class="form-control" id="fragility" name="fragility">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="moisture_sensitivity">Moisture Sensitivity</label>
+          <select class="form-control" id="moisture_sensitivity" name="moisture_sensitivity">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="weight_category">Weight Category</label>
+          <select class="form-control" id="weight_category" name="weight_category">
+            <option value="Light" selected>Light</option>
+            <option value="Medium">Medium</option>
+            <option value="Heavy">Heavy</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="eco_priority">Eco Priority</label>
+          <select class="form-control" id="eco_priority" name="eco_priority">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High" selected>High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cost_sensitivity">Cost Sensitivity</label>
+          <select class="form-control" id="cost_sensitivity" name="cost_sensitivity">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="current_material">Current Material (optional)</label>
+          <select class="form-control" id="current_material" name="current_material">
+            <option value="">— None / Unknown —</option>
+            <option value="Corrugated Cardboard">Corrugated Cardboard</option>
+            <option value="Molded Pulp">Molded Pulp</option>
+            <option value="Bioplastic">Bioplastic</option>
+            <option value="Recycled Plastic">Recycled Plastic</option>
+            <option value="Foam Cushioning">Foam Cushioning</option>
+            <option value="Glass">Glass</option>
+            <option value="Bamboo">Bamboo</option>
+            <option value="Hemp Fabric">Hemp Fabric</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">
+          🔄 Find Alternatives
+        </button>
+      </form>
+    </div>
+
+    <!-- Results -->
+    <div id="result-section" class="result-hidden">
+      <div class="comparison-summary-box" id="summary-box">—</div>
+      <div id="alternatives-container"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/alternatives.js"></script>
+{% endblock %}

@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% block title %}Optimization — EcoPack{% endblock %}
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+  <div class="page-header">
+    <h1>📊 Packaging Optimization</h1>
+    <p>Score and rank all materials using weighted sustainability, protection, and cost criteria.</p>
+  </div>
+
+  <div class="optimize-layout">
+    <!-- Form -->
+    <div>
+      <div class="card">
+        <div class="card-title"><span class="icon">⚙️</span> Requirements</div>
+        <form id="optimize-form" novalidate>
+
+          <div class="form-group">
+            <label class="form-label" for="product_type">Product Type</label>
+            <select class="form-control" id="product_type" name="product_type">
+              <option value="Electronics">Electronics</option>
+              <option value="Food">Food</option>
+              <option value="Cosmetics">Cosmetics</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Pharmaceuticals">Pharmaceuticals</option>
+              <option value="Toys">Toys</option>
+              <option value="Books">Books</option>
+              <option value="Jewelry">Jewelry</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fragility">Fragility</label>
+            <select class="form-control" id="fragility" name="fragility">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="moisture_sensitivity">Moisture Sensitivity</label>
+            <select class="form-control" id="moisture_sensitivity" name="moisture_sensitivity">
+              <option value="Low" selected>Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="weight_category">Weight Category</label>
+            <select class="form-control" id="weight_category" name="weight_category">
+              <option value="Light">Light</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Heavy">Heavy</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="eco_priority">Eco Priority</label>
+            <select class="form-control" id="eco_priority" name="eco_priority">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High" selected>High</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="cost_sensitivity">Cost Sensitivity</label>
+            <select class="form-control" id="cost_sensitivity" name="cost_sensitivity">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">
+            📊 Run Optimization
+          </button>
+        </form>
+      </div>
+
+      <!-- Weight Info -->
+      <div class="card">
+        <div class="card-title"><span class="icon">⚖️</span> Scoring Weights</div>
+        <div class="weights-display">
+          <div class="weight-row">
+            <span class="weight-name">🌿 Sustainability</span>
+            <div class="weight-bar-wrap"><div class="progress-bar-wrap"><div class="progress-bar" id="w-sus"></div></div></div>
+            <span class="weight-pct">50%</span>
+          </div>
+          <div class="weight-row">
+            <span class="weight-name">🛡️ Protection</span>
+            <div class="weight-bar-wrap"><div class="progress-bar-wrap"><div class="progress-bar" id="w-pro"></div></div></div>
+            <span class="weight-pct">30%</span>
+          </div>
+          <div class="weight-row">
+            <span class="weight-name">💰 Cost</span>
+            <div class="weight-bar-wrap"><div class="progress-bar-wrap"><div class="progress-bar" id="w-cost"></div></div></div>
+            <span class="weight-pct">20%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div id="result-section" class="result-hidden">
+
+      <div class="top-pick-banner">
+        <span class="top-pick-icon">🏆</span>
+        <div>
+          <div class="top-pick-label">Top Recommendation</div>
+          <div class="top-pick-name" id="top-material">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📈</span> Score Breakdown</div>
+        <div class="chart-wrapper">
+          <canvas id="bar-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🎯</span> Radar Comparison (Top 4)</div>
+        <div class="chart-wrapper">
+          <canvas id="radar-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🏅</span> Full Ranking</div>
+        <div class="rank-table-wrap">
+          <table class="eco-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Material</th>
+                <th>🌿 Sustainability</th>
+                <th>🛡️ Protection</th>
+                <th>💰 Cost</th>
+                <th>Total Score</th>
+              </tr>
+            </thead>
+            <tbody id="rank-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/optimize.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    animateBar(document.getElementById("w-sus"), 50);
+    animateBar(document.getElementById("w-pro"), 30);
+    animateBar(document.getElementById("w-cost"), 20);
+  });
+</script>
+{% endblock %}

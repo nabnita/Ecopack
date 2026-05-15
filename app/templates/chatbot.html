@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}AI Chatbot — EcoPack{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+  <div class="page-header">
+    <h1>💬 AI Packaging Assistant</h1>
+    <p>Powered by Google Gemini. Ask anything about sustainable packaging.</p>
+  </div>
+
+  <div class="chatbot-layout">
+    <!-- Sidebar -->
+    <aside class="chat-sidebar">
+      <div class="card">
+        <div class="chat-sidebar-title">Quick Prompts</div>
+        <div class="quick-prompts">
+          <button class="quick-prompt-btn" data-prompt="What is the most eco-friendly packaging material?">🌿 Most eco-friendly?</button>
+          <button class="quick-prompt-btn" data-prompt="Compare cardboard vs molded pulp packaging.">📦 Cardboard vs Pulp</button>
+          <button class="quick-prompt-btn" data-prompt="What is the best packaging for fragile electronics?">🔌 Fragile electronics?</button>
+          <button class="quick-prompt-btn" data-prompt="What if eco priority becomes high? How does that change the recommendation?">🔄 What if eco=High?</button>
+          <button class="quick-prompt-btn" data-prompt="Why not use biodegradable plastic for everything?">♻️ Why not bioplastic?</button>
+          <button class="quick-prompt-btn" data-prompt="What are the pros and cons of bamboo packaging?">🎋 Bamboo pros/cons</button>
+          <button class="quick-prompt-btn" data-prompt="How can I reduce void fill and save packaging material?">💡 Reduce void fill</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chat-sidebar-title">About EcoBot</div>
+        <p class="feature-desc">EcoBot is powered by Google Gemini 1.5 Flash. It has expertise in sustainable packaging, eco-certifications, material science, and supply chain optimization.</p>
+      </div>
+    </aside>
+
+    <!-- Chat Main -->
+    <div class="chat-main">
+      <div class="chat-header">
+        <div class="chat-avatar">🌿</div>
+        <div>
+          <div class="chat-bot-name">EcoBot</div>
+          <div class="chat-bot-status">
+            <span class="chat-status-dot"></span>Online
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chat-messages"></div>
+
+      <div class="chat-input-row">
+        <textarea
+          class="chat-input"
+          id="chat-input"
+          rows="1"
+          placeholder="Ask about packaging materials, sustainability, what-if scenarios…"
+        ></textarea>
+        <button class="chat-send-btn" id="send-btn" title="Send message">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/chatbot.js"></script>
+{% endblock %}

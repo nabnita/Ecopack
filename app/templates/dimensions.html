@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Dimension Optimizer — EcoPack{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+  <div class="page-header">
+    <h1>📐 Dimension Optimizer</h1>
+    <p>Calculate optimal package dimensions, padding, void fill, and shipping efficiency.</p>
+  </div>
+
+  <div class="dimensions-layout">
+    <!-- Form -->
+    <div class="card">
+      <div class="card-title"><span class="icon">📦</span> Product Measurements</div>
+      <form id="dim-form" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="product_length">Length</label>
+          <div class="input-group-unit">
+            <input class="form-control" type="number" id="product_length" name="product_length" min="0.1" step="0.1" value="15" required />
+            <span class="input-unit-label">cm</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="product_width">Width</label>
+          <div class="input-group-unit">
+            <input class="form-control" type="number" id="product_width" name="product_width" min="0.1" step="0.1" value="10" required />
+            <span class="input-unit-label">cm</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="product_height">Height</label>
+          <div class="input-group-unit">
+            <input class="form-control" type="number" id="product_height" name="product_height" min="0.1" step="0.1" value="8" required />
+            <span class="input-unit-label">cm</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="product_weight">Weight</label>
+          <div class="input-group-unit">
+            <input class="form-control" type="number" id="product_weight" name="product_weight" min="0.01" step="0.01" value="0.5" required />
+            <span class="input-unit-label">kg</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fragility">Fragility</label>
+          <select class="form-control" id="fragility" name="fragility">
+            <option value="Low">Low — minimal padding (1.5 cm)</option>
+            <option value="Medium" selected>Medium — standard padding (3.0 cm)</option>
+            <option value="High">High — heavy padding (5.0 cm)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">
+          📐 Calculate Dimensions
+        </button>
+      </form>
+    </div>
+
+    <!-- Results -->
+    <div id="result-section" class="result-hidden">
+
+      <div class="card">
+        <div class="card-title"><span class="icon">📦</span> Recommended Package Dimensions</div>
+        <div class="dim-result-grid">
+          <div class="dim-box">
+            <div class="dim-label">Length</div>
+            <div class="dim-value" id="pkg-length">—</div>
+            <div class="dim-unit">cm</div>
+          </div>
+          <div class="dim-box">
+            <div class="dim-label">Width</div>
+            <div class="dim-value" id="pkg-width">—</div>
+            <div class="dim-unit">cm</div>
+          </div>
+          <div class="dim-box">
+            <div class="dim-label">Height</div>
+            <div class="dim-value" id="pkg-height">—</div>
+            <div class="dim-unit">cm</div>
+          </div>
+        </div>
+        <div class="dim-result-grid">
+          <div class="dim-box">
+            <div class="dim-label">Padding / Side</div>
+            <div class="dim-value" id="padding-val">—</div>
+            <div class="dim-unit">cm</div>
+          </div>
+          <div class="dim-box">
+            <div class="dim-label">Void Fill</div>
+            <div class="dim-value" id="empty-space">—</div>
+            <div class="dim-unit">empty space</div>
+          </div>
+          <div class="dim-box">
+            <div class="dim-label">Material Saved</div>
+            <div class="dim-value" id="material-saved" class="dim-value-sm">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🚀</span> Shipping Efficiency</div>
+        <div class="dim-efficiency-wrap">
+          <div class="stat-card">
+            <div class="stat-label">Efficiency Score</div>
+            <div class="stat-value" id="efficiency-score">—</div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="efficiency-bar"></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="property-item">
+              <div class="property-key">Product Volume</div>
+              <div class="property-val" id="vol-product">—</div>
+            </div>
+            <div class="property-item">
+              <div class="property-key">Package Volume</div>
+              <div class="property-val" id="vol-package">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="dim-note-title">💡 Packaging Note</div>
+        <p class="dim-note-box" id="dim-note">—</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/dimensions.js"></script>
+{% endblock %}
