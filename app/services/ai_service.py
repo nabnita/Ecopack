@@ -64,7 +64,7 @@ def _build_gemini_client():
         return None
     genai.configure(api_key=api_key)
     return genai.GenerativeModel(
-        model_name=settings.gemini_model,
+        model_name="gemini-pro",
         system_instruction=SYSTEM_PROMPT,
     )
 
