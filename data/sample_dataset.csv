@@ -1,0 +1,168 @@
+product_type,fragility,moisture_sensitivity,weight_category,eco_priority,cost_sensitivity,recommended_material
+Electronics,High,Low,Light,High,Medium,Molded Pulp
+Electronics,High,Low,Light,Low,Low,Foam Cushioning
+Electronics,Medium,Low,Medium,High,Medium,Molded Pulp
+Electronics,High,Low,Heavy,Low,Low,Foam Cushioning
+Electronics,Low,Low,Light,High,High,Corrugated Cardboard
+Electronics,High,Low,Light,Medium,Medium,Molded Pulp
+Electronics,Medium,Low,Heavy,Medium,Low,Recycled Plastic
+Electronics,High,Low,Light,High,Low,Bamboo
+Food,Low,High,Light,High,Medium,Bioplastic
+Food,Low,High,Medium,High,Low,Bioplastic
+Food,Low,High,Heavy,Medium,Low,Recycled Plastic
+Food,Low,High,Light,Low,Low,Corrugated Cardboard
+Food,Medium,High,Light,High,High,Bioplastic
+Food,Low,Medium,Medium,High,Medium,Corrugated Cardboard
+Food,Low,High,Light,High,Medium,Bioplastic
+Food,Medium,High,Heavy,Low,Low,Recycled Plastic
+Cosmetics,Medium,Medium,Light,High,Low,Bamboo
+Cosmetics,High,Medium,Light,High,Low,Bamboo
+Cosmetics,Low,Low,Light,High,High,Hemp Fabric
+Cosmetics,Medium,High,Light,Low,Low,Glass
+Cosmetics,High,Medium,Light,Medium,Medium,Molded Pulp
+Cosmetics,Low,Medium,Light,High,Medium,Bamboo
+Cosmetics,Medium,Low,Light,Low,Low,Corrugated Cardboard
+Cosmetics,High,High,Light,Medium,Low,Glass
+Clothing,Low,Low,Light,High,High,Hemp Fabric
+Clothing,Low,Low,Medium,High,Medium,Corrugated Cardboard
+Clothing,Low,Low,Light,Low,Low,Corrugated Cardboard
+Clothing,Low,Low,Light,High,Low,Hemp Fabric
+Clothing,Medium,Low,Light,High,High,Hemp Fabric
+Clothing,Low,Low,Medium,Medium,Medium,Corrugated Cardboard
+Clothing,Low,Low,Heavy,Low,Low,Recycled Plastic
+Clothing,Low,Low,Light,High,Medium,Hemp Fabric
+Furniture,Low,Low,Heavy,Medium,Low,Recycled Plastic
+Furniture,Medium,Low,Heavy,Low,Low,Foam Cushioning
+Furniture,High,Low,Heavy,Medium,Medium,Foam Cushioning
+Furniture,Low,Low,Heavy,High,Medium,Recycled Plastic
+Furniture,Medium,Medium,Heavy,Medium,Low,Recycled Plastic
+Furniture,High,Low,Heavy,Low,Low,Foam Cushioning
+Pharmaceuticals,High,High,Light,High,Low,Glass
+Pharmaceuticals,High,High,Light,Medium,Medium,Molded Pulp
+Pharmaceuticals,Medium,High,Light,High,Low,Bioplastic
+Pharmaceuticals,High,Medium,Light,Low,Medium,Foam Cushioning
+Pharmaceuticals,Medium,Low,Light,High,High,Corrugated Cardboard
+Pharmaceuticals,High,High,Medium,High,Low,Glass
+Pharmaceuticals,Low,High,Medium,High,Medium,Bioplastic
+Pharmaceuticals,High,Medium,Light,Medium,Low,Molded Pulp
+Toys,Low,Low,Light,High,High,Corrugated Cardboard
+Toys,Medium,Low,Medium,Medium,Medium,Corrugated Cardboard
+Toys,Low,Low,Heavy,Low,Low,Recycled Plastic
+Toys,High,Low,Light,High,Medium,Molded Pulp
+Toys,Low,Low,Light,Low,Low,Corrugated Cardboard
+Toys,Medium,Medium,Medium,Medium,Low,Recycled Plastic
+Toys,Low,Low,Light,High,Low,Bamboo
+Toys,Medium,Low,Heavy,Low,Low,Recycled Plastic
+Books,Low,Low,Light,High,High,Corrugated Cardboard
+Books,Low,Low,Medium,Medium,Medium,Corrugated Cardboard
+Books,Low,Low,Heavy,Low,Low,Corrugated Cardboard
+Books,Low,Medium,Light,High,High,Corrugated Cardboard
+Books,Low,Low,Light,Low,Low,Corrugated Cardboard
+Books,Medium,Low,Medium,Medium,Medium,Corrugated Cardboard
+Jewelry,High,Low,Light,High,Low,Bamboo
+Jewelry,High,Low,Light,Medium,Medium,Molded Pulp
+Jewelry,High,Low,Light,Low,Medium,Foam Cushioning
+Jewelry,Medium,Low,Light,High,High,Bamboo
+Jewelry,High,Medium,Light,High,Low,Bamboo
+Jewelry,Low,Low,Light,High,Medium,Bamboo
+Jewelry,High,Low,Light,Medium,Low,Molded Pulp
+Other,Low,Low,Light,High,High,Corrugated Cardboard
+Other,Medium,Medium,Medium,Medium,Medium,Corrugated Cardboard
+Other,High,Low,Heavy,Low,Low,Foam Cushioning
+Other,Low,Low,Light,Low,Low,Corrugated Cardboard
+Other,Medium,High,Light,High,Medium,Bioplastic
+Other,Low,Low,Medium,High,Medium,Corrugated Cardboard
+Electronics,High,Low,Medium,High,Low,Molded Pulp
+Electronics,Low,Low,Light,Medium,High,Corrugated Cardboard
+Electronics,High,Low,Light,Low,High,Foam Cushioning
+Food,Low,High,Light,Medium,Medium,Bioplastic
+Food,Medium,High,Medium,High,Medium,Bioplastic
+Cosmetics,Low,Low,Light,High,Low,Hemp Fabric
+Cosmetics,Medium,Medium,Medium,High,Medium,Bamboo
+Clothing,Low,Low,Light,Medium,Medium,Corrugated Cardboard
+Clothing,Medium,Low,Medium,High,Low,Hemp Fabric
+Pharmaceuticals,Low,High,Light,High,Medium,Bioplastic
+Pharmaceuticals,High,Low,Light,High,Low,Molded Pulp
+Toys,Low,Medium,Light,High,High,Corrugated Cardboard
+Toys,High,Low,Light,Medium,Low,Molded Pulp
+Furniture,Low,Low,Heavy,High,Medium,Recycled Plastic
+Jewelry,High,Low,Light,High,Medium,Bamboo
+Electronics,Medium,Medium,Light,High,High,Corrugated Cardboard
+Electronics,High,Low,Heavy,Medium,Medium,Foam Cushioning
+Food,Low,Low,Light,High,High,Corrugated Cardboard
+Food,High,High,Light,High,Low,Bioplastic
+Cosmetics,High,High,Light,High,Low,Glass
+Cosmetics,Low,Low,Light,Low,Low,Corrugated Cardboard
+Clothing,Low,Low,Heavy,Medium,Low,Recycled Plastic
+Clothing,High,Low,Light,High,Low,Molded Pulp
+Pharmaceuticals,Medium,High,Medium,Medium,Medium,Bioplastic
+Pharmaceuticals,Low,Low,Light,Medium,Medium,Corrugated Cardboard
+Toys,Low,Low,Medium,Low,Low,Corrugated Cardboard
+Furniture,High,Low,Heavy,Medium,Low,Foam Cushioning
+Jewelry,Low,Low,Light,High,High,Bamboo
+Other,High,Low,Light,High,Medium,Molded Pulp
+Electronics,Medium,Low,Light,High,High,Corrugated Cardboard
+Food,Low,High,Light,Low,Low,Corrugated Cardboard
+Cosmetics,Medium,Low,Light,Medium,Low,Glass
+Clothing,Low,Low,Light,Low,Medium,Corrugated Cardboard
+Pharmaceuticals,High,High,Light,Low,Low,Foam Cushioning
+Toys,Medium,Low,Light,Low,High,Corrugated Cardboard
+Books,Low,High,Light,Medium,High,Corrugated Cardboard
+Jewelry,High,Low,Light,Low,Low,Foam Cushioning
+Electronics,Low,Low,Medium,High,Medium,Corrugated Cardboard
+Food,Medium,Low,Medium,High,Medium,Corrugated Cardboard
+Cosmetics,Low,Medium,Light,High,Low,Bamboo
+Clothing,Low,Low,Light,High,Low,Hemp Fabric
+Pharmaceuticals,Medium,Medium,Light,High,Low,Bioplastic
+Furniture,Low,Low,Medium,High,High,Corrugated Cardboard
+Electronics,High,Low,Light,High,High,Molded Pulp
+Food,Low,High,Medium,Low,Low,Corrugated Cardboard
+Cosmetics,High,Low,Light,High,Medium,Bamboo
+Toys,Low,Low,Heavy,Medium,Low,Recycled Plastic
+Jewelry,Medium,Low,Light,High,Low,Bamboo
+Electronics,Medium,Low,Heavy,High,Low,Recycled Plastic
+Food,High,High,Light,Medium,Medium,Bioplastic
+Clothing,Low,Low,Medium,Low,Low,Corrugated Cardboard
+Pharmaceuticals,High,Low,Light,Medium,High,Molded Pulp
+Toys,High,Low,Medium,High,Medium,Molded Pulp
+Furniture,Medium,Low,Heavy,Low,Low,Recycled Plastic
+Books,Low,Low,Light,High,Medium,Corrugated Cardboard
+Other,Low,High,Light,High,High,Bioplastic
+Electronics,Low,Low,Light,Low,Low,Corrugated Cardboard
+Cosmetics,Low,High,Light,High,Medium,Glass
+Food,Low,Medium,Light,High,High,Corrugated Cardboard
+Clothing,Medium,Low,Heavy,Low,Low,Recycled Plastic
+Pharmaceuticals,Low,Medium,Light,High,Medium,Bioplastic
+Toys,Low,Low,Light,Medium,High,Corrugated Cardboard
+Jewelry,High,High,Light,High,Low,Bamboo
+Furniture,High,Low,Heavy,High,Medium,Recycled Plastic
+Electronics,High,Low,Light,Medium,Low,Molded Pulp
+Food,Low,High,Heavy,High,Low,Bioplastic
+Cosmetics,Medium,Low,Light,Low,Low,Corrugated Cardboard
+Clothing,Low,Low,Light,Medium,Low,Corrugated Cardboard
+Pharmaceuticals,High,Medium,Light,High,Low,Glass
+Books,Low,Low,Light,Medium,Medium,Corrugated Cardboard
+Toys,Medium,Low,Light,High,High,Corrugated Cardboard
+Other,Medium,Low,Medium,Medium,Medium,Corrugated Cardboard
+Electronics,High,Low,Light,High,Low,Molded Pulp
+Food,Medium,High,Light,High,High,Bioplastic
+Cosmetics,High,Medium,Light,High,Medium,Bamboo
+Clothing,Low,Low,Heavy,High,Medium,Hemp Fabric
+Pharmaceuticals,Medium,High,Light,Low,Low,Corrugated Cardboard
+Furniture,Low,Low,Heavy,Medium,Medium,Recycled Plastic
+Jewelry,High,Low,Light,Medium,Medium,Molded Pulp
+Books,Low,Low,Heavy,Low,Low,Corrugated Cardboard
+Other,Low,Low,Heavy,Low,Low,Recycled Plastic
+Electronics,Medium,Medium,Light,Medium,Medium,Corrugated Cardboard
+Food,Low,Low,Light,Medium,High,Corrugated Cardboard
+Cosmetics,Low,Low,Light,Medium,High,Corrugated Cardboard
+Clothing,High,Low,Light,High,Low,Molded Pulp
+Pharmaceuticals,High,High,Heavy,High,Low,Glass
+Toys,Low,Medium,Medium,Medium,Medium,Corrugated Cardboard
+Furniture,Medium,Low,Heavy,High,Low,Bamboo
+Jewelry,Low,Low,Light,Low,Low,Corrugated Cardboard
+Other,High,High,Light,High,Medium,Bioplastic
+Electronics,Low,Low,Heavy,Low,Low,Corrugated Cardboard
+Food,High,High,Medium,High,Low,Bioplastic
+Cosmetics,Medium,High,Light,Medium,Medium,Glass
+Clothing,Low,Medium,Light,High,High,Hemp Fabric

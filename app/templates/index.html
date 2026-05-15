@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — EcoPack{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">🌱 AI-Powered Sustainable Packaging</div>
+    <h1>Smart Packaging <span class="highlight">Recommendations</span><br>for a Greener Planet</h1>
+    <p>Use machine learning and Google Gemini AI to find the most sustainable, cost-effective packaging solution for your products.</p>
+    <div class="hero-actions">
+      <a href="/recommend" class="btn btn-primary btn-lg">🔍 Get a Recommendation</a>
+      <a href="/chatbot" class="btn btn-secondary btn-lg">💬 Ask EcoBot</a>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon">📦</div>
+      <div class="stat-value">8</div>
+      <div class="stat-label">Packaging Materials</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🤖</div>
+      <div class="stat-value">5</div>
+      <div class="stat-label">AI-Powered Modules</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🌿</div>
+      <div class="stat-value">95%</div>
+      <div class="stat-label">Max Eco Score</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-value">&lt;1s</div>
+      <div class="stat-label">Avg Response Time</div>
+    </div>
+  </div>
+
+  <!-- Feature Cards -->
+  <p class="section-subtitle">Everything you need to make sustainable packaging decisions</p>
+  <div class="grid-3">
+
+    <div class="card feature-card">
+      <div class="feature-icon">🎯</div>
+      <div class="feature-title">ML Recommendation</div>
+      <div class="feature-desc">Input your product specs and get an instant AI-powered packaging material prediction with confidence scores.</div>
+      <a href="/recommend" class="btn btn-primary">Try it →</a>
+    </div>
+
+    <div class="card feature-card">
+      <div class="feature-icon">📊</div>
+      <div class="feature-title">Optimization Engine</div>
+      <div class="feature-desc">Score and rank all 8 packaging materials across sustainability (50%), protection (30%), and cost (20%).</div>
+      <a href="/optimize" class="btn btn-primary">Optimize →</a>
+    </div>
+
+    <div class="card feature-card">
+      <div class="feature-icon">🔄</div>
+      <div class="feature-title">Smart Alternatives</div>
+      <div class="feature-desc">Discover top 3 alternative materials with detailed pros/cons and comparative reasoning.</div>
+      <a href="/alternatives" class="btn btn-primary">Compare →</a>
+    </div>
+
+    <div class="card feature-card">
+      <div class="feature-icon">📐</div>
+      <div class="feature-title">Dimension Optimizer</div>
+      <div class="feature-desc">Calculate optimal package dimensions, void fill percentage, and shipping efficiency score.</div>
+      <a href="/dimensions" class="btn btn-primary">Calculate →</a>
+    </div>
+
+    <div class="card feature-card">
+      <div class="feature-icon">💬</div>
+      <div class="feature-title">AI Chat Assistant</div>
+      <div class="feature-desc">Chat with EcoBot — powered by Google Gemini. Ask what-if questions, compare materials, get expert advice.</div>
+      <a href="/chatbot" class="btn btn-primary">Chat Now →</a>
+    </div>
+
+    <div class="card feature-card">
+      <div class="feature-icon">📖</div>
+      <div class="feature-title">API Documentation</div>
+      <div class="feature-desc">Full Swagger UI with all 5 API endpoints documented. Integrate EcoPack into your own systems.</div>
+      <a href="/docs" class="btn btn-secondary" target="_blank">View Docs →</a>
+    </div>
+
+  </div>
+
+  <!-- CTA Strip -->
+  <div class="cta-strip">
+    <h2>Ready to make smarter packaging choices?</h2>
+    <p>Start with a recommendation or ask EcoBot for personalized advice.</p>
+    <div class="hero-actions">
+      <a href="/recommend" class="btn btn-primary">Start Free Recommendation</a>
+      <a href="/optimize" class="btn btn-secondary">Run Optimization Analysis</a>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
