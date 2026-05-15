@@ -1,2 +1,3 @@
-# Ecopack
-Smart Packaging Recommendations for a Greener Planet
+# EcoPack
+
+AI-powered sustainable packaging recommendation system using FastAPI, machine learning, and Google Gemini AI.
