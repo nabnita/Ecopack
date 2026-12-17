@@ -10,11 +10,40 @@ document.addEventListener("DOMContentLoaded", () => {
     return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   }
 
+  function addEmojis(text) {
+    let result = text;
+    // Only add emojis if the text doesn't already contain many emojis (simple heuristic)
+    if ((result.match(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu) || []).length > 3) {
+      return result;
+    }
+    const replacements = {
+      '\\b(sustainable|sustainability)\\b': '$1 🌱',
+      '\\b(packaging)\\b': '$1 📦',
+      '\\b(plastic)\\b': '$1 🥤',
+      '\\b(biodegradable|compostable)\\b': '$1 ♻️',
+      '\\b(cardboard)\\b': '$1 📄',
+      '\\b(bamboo)\\b': '$1 🎋',
+      '\\b(carbon footprint)\\b': '$1 👣',
+      '\\b(eco-friendly)\\b': '$1 🌿',
+      '\\b(recycle|recycling)\\b': '$1 ♻️'
+    };
+    for (const [pattern, replacement] of Object.entries(replacements)) {
+      const regex = new RegExp(pattern, 'ig');
+      // A simple replace, avoiding replacing inside markdown links or image tags
+      // We will just do a basic replace for now since it's mostly plain text responses
+      result = result.replace(regex, replacement);
+    }
+    return result;
+  }
+
   function appendMessage(text, role) {
     const wrap = document.createElement("div");
     wrap.className = "chat-bubble " + role;
     if (role === "bot") {
-      wrap.innerHTML = `<span class="bot-message-text">${escapeHtml(text)}</span><div class="chat-timestamp">${getTimestamp()}</div>`;
+      // Use marked.js if available, with emojis added
+      const emojifiedText = addEmojis(text);
+      const formattedText = typeof marked !== 'undefined' ? marked.parse(emojifiedText) : escapeHtml(emojifiedText).replace(/\n/g, "<br>");
+      wrap.innerHTML = `<div class="bot-message-text markdown-content">${formattedText}</div><div class="chat-timestamp">${getTimestamp()}</div>`;
     } else {
       wrap.innerHTML = `${escapeHtml(text)}<div class="chat-timestamp">${getTimestamp()}</div>`;
     }
@@ -34,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function escapeHtml(str) {
-    return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>");
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
   }
 
   async function sendMessage(text) {
