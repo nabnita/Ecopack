@@ -1,0 +1,15 @@
+---
+ecopack_app_dir: /opt/ecopack
+ecopack_repo_url: https://github.com/nabnita/Ecopack.git
+ecopack_repo_branch: main
+ecopack_image_name: ecopack-ai
+ecopack_container_name: ecopack-container
+ecopack_host_port: 8000
+ecopack_container_port: 7860
+
+# Application environment variables (override via group_vars or --extra-vars)
+ecopack_app_env: production
+ecopack_debug: "false"
+ecopack_groq_api_key: ""
+ecopack_groq_model: llama-3.1-8b-instant
+ecopack_groq_max_tokens: 1024

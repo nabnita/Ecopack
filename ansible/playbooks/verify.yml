@@ -1,0 +1,24 @@
+---
+- name: Verify EcoPack AI Deployment
+  hosts: ecopack_servers
+  become: true
+
+  tasks:
+    - name: Check Docker container status
+      ansible.builtin.command: docker inspect -f "{% raw %}{{.State.Running}}{% endraw %}" ecopack-container
+      register: container_running
+      changed_when: false
+      failed_when: container_running.stdout | trim != "true"
+
+    - name: Verify EcoPack AI /health endpoint
+      ansible.builtin.uri:
+        url: "http://localhost:8000/health"
+        method: GET
+        status_code: 200
+        return_content: true
+      register: health_response
+      failed_when: "'healthy' not in health_response.content"
+
+    - name: Display health check result
+      ansible.builtin.debug:
+        var: health_response.json

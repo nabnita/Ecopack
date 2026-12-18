@@ -1,0 +1,10 @@
+# Copy this file to terraform.tfvars and adjust values as needed.
+# NEVER commit terraform.tfvars or *.tfstate files to Git.
+
+aws_region      = "us-east-1"
+project_name    = "EcoPack-AI"
+environment     = "production"
+instance_name   = "ecopack-server"
+instance_type   = "m7i-flex.large"
+app_port        = 8000
+ssh_cidr_blocks = ["0.0.0.0/0"] # Restrict to your IP, e.g. ["203.0.113.10/32"]

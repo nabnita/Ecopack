@@ -1,0 +1,4 @@
+---
+- name: Restart ecopack container
+  ansible.builtin.command: docker restart {{ ecopack_container_name }}
+  changed_when: true

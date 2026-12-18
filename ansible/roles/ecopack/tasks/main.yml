@@ -1,0 +1,53 @@
+---
+- name: Ensure application directory exists
+  ansible.builtin.file:
+    path: "{{ ecopack_app_dir }}"
+    state: directory
+    owner: ubuntu
+    group: ubuntu
+    mode: "0755"
+
+- name: Pull EcoPack AI repository from GitHub
+  ansible.builtin.git:
+    repo: "{{ ecopack_repo_url }}"
+    dest: "{{ ecopack_app_dir }}"
+    version: "{{ ecopack_repo_branch }}"
+    update: true
+  become_user: ubuntu
+  register: git_result
+
+- name: Render .env configuration file
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ ecopack_app_dir }}/.env"
+    owner: ubuntu
+    group: ubuntu
+    mode: "0600"
+  notify: Restart ecopack container
+
+- name: Build EcoPack AI Docker image
+  ansible.builtin.command: >
+    docker build -t {{ ecopack_image_name }} {{ ecopack_app_dir }}
+  register: docker_build
+  changed_when: "'Successfully built' in docker_build.stdout or 'writing image' in docker_build.stderr or git_result.changed"
+
+- name: Check if container already exists
+  ansible.builtin.command: docker ps -a --filter "name=^{{ ecopack_container_name }}$" --format "{% raw %}{{.Names}}{% endraw %}"
+  register: existing_container
+  changed_when: false
+
+- name: Remove existing container if image was rebuilt
+  ansible.builtin.command: docker rm -f {{ ecopack_container_name }}
+  when: existing_container.stdout == ecopack_container_name and git_result.changed
+  changed_when: true
+
+- name: Run EcoPack AI container
+  ansible.builtin.command: >
+    docker run -d
+    --name {{ ecopack_container_name }}
+    --restart unless-stopped
+    --env-file {{ ecopack_app_dir }}/.env
+    -p {{ ecopack_host_port }}:{{ ecopack_container_port }}
+    {{ ecopack_image_name }}
+  when: existing_container.stdout != ecopack_container_name or git_result.changed
+  changed_when: true

@@ -1,0 +1,7 @@
+---
+- name: Deploy EcoPack AI Application
+  hosts: ecopack_servers
+  become: true
+
+  roles:
+    - ecopack
