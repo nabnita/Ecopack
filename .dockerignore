@@ -1,0 +1,27 @@
+# Git & IDE
+.git/
+.gitignore
+.gitattributes
+.vscode/
+
+# Python environments & caches
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.key
+
+# DevOps & documentation (not needed inside app container)
+terraform/
+ansible/
+puppet/
+nagios/
+docs/
+*.md
